@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A paper plane over an airmail stripe. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M78,31 L29,51 L45,58 Z" />
+    <path android:fillColor="#C9D6F5" android:pathData="M78,31 L45,58 L47,74 L54,63 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M78,31 L52,61 L66,69 Z" />
+    <path android:fillColor="#C8283C" android:pathData="M60,77 h10 l-4,5 h-10 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M72,77 h8 l-4,5 h-8 Z" />
+</vector>

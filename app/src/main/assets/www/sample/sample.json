@@ -1,0 +1,274 @@
+{
+ "cover": 6,
+ "trip": {
+  "id": "sample-japan",
+  "name": "Japan in bloom",
+  "place": "Japan",
+  "start": "2019-03-28",
+  "end": "2019-04-06",
+  "currency": "USD",
+  "notes": "Tokyo, Kyoto, Nara and Osaka, timed for the cherry blossoms.",
+  "ratings": {
+   "Food": 5,
+   "Hotel": 4,
+   "Tickets": 4,
+   "Transport": 5,
+   "Fun": 4,
+   "Shopping": 3
+  }
+ },
+ "media": [
+  {
+   "kind": "photo",
+   "date": "2019-03-28",
+   "caption": "Shibuya Crossing from above",
+   "credit": "David Kernan, CC BY 4.0",
+   "file": "00.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "video",
+   "date": "2019-03-28",
+   "caption": "Looking across the crossing",
+   "credit": "David Kernan, CC BY 4.0",
+   "file": "01.webm",
+   "type": "video/webm",
+   "poster": "01-poster.jpg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-03-29",
+   "caption": "Senso-ji after dark",
+   "credit": "Kakidai, CC BY-SA 4.0",
+   "file": "02.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-03-30",
+   "caption": "Picnic under the blossoms, Ueno Park",
+   "credit": "Arisdp, CC BY-SA 4.0",
+   "file": "03.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-03-30",
+   "caption": "Ramen for one",
+   "credit": "SkyChen from Hakata ramen shop Ichiran in Jinnan, Shibuya, Tokyo, CC BY 2.0",
+   "file": "04.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-03-31",
+   "caption": "Bullet train and Mount Fuji",
+   "credit": "Shellparakeet, CC0",
+   "file": "05.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-04-01",
+   "caption": "A thousand gates at Fushimi Inari",
+   "credit": "Luka Peternel, CC BY-SA 4.0",
+   "file": "06.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "video",
+   "date": "2019-04-01",
+   "caption": "Along the torii path",
+   "credit": "Luka Peternel, CC BY-SA 4.0",
+   "file": "07.webm",
+   "type": "video/webm",
+   "poster": "07-poster.jpg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-04-01",
+   "caption": "Night blossoms in Maruyama Park",
+   "credit": "Japanexperterna.se, CC BY-SA 3.0",
+   "file": "08.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-04-02",
+   "caption": "The Golden Pavilion",
+   "credit": "Nacaru, CC BY-SA 4.0",
+   "file": "09.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-04-02",
+   "caption": "Arashiyama bamboo",
+   "credit": "Naokijp, CC BY-SA 4.0",
+   "file": "10.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-04-03",
+   "caption": "Deer outside the shops in Nara",
+   "credit": "Dariusz Jemielniak (\"Pundit\"), CC BY-SA 4.0",
+   "file": "11.jpg",
+   "type": "image/jpeg"
+  },
+  {
+   "kind": "photo",
+   "date": "2019-04-04",
+   "caption": "Dotonbori lights",
+   "credit": "Type specimen, CC BY-SA 3.0",
+   "file": "12.jpg",
+   "type": "image/jpeg"
+  }
+ ],
+ "expenses": [
+  {
+   "date": "2019-03-28",
+   "category": "Hotel",
+   "note": "Hotel in Shinjuku, 4 nights",
+   "amount": 548
+  },
+  {
+   "date": "2019-03-28",
+   "category": "Transport",
+   "note": "Airport train",
+   "amount": 28.5
+  },
+  {
+   "date": "2019-03-28",
+   "category": "Food",
+   "note": "Izakaya dinner",
+   "amount": 42.8
+  },
+  {
+   "date": "2019-03-29",
+   "category": "Food",
+   "note": "Street snacks in Asakusa",
+   "amount": 16.4
+  },
+  {
+   "date": "2019-03-29",
+   "category": "Shopping",
+   "note": "Chopsticks and a yukata",
+   "amount": 74
+  },
+  {
+   "date": "2019-03-30",
+   "category": "Food",
+   "note": "Ramen",
+   "amount": 11.2
+  },
+  {
+   "date": "2019-03-30",
+   "category": "Food",
+   "note": "Picnic for the park",
+   "amount": 19.6
+  },
+  {
+   "date": "2019-03-30",
+   "category": "Fun",
+   "note": "Karaoke night",
+   "amount": 36
+  },
+  {
+   "date": "2019-03-31",
+   "category": "Tickets",
+   "note": "teamLab digital art museum",
+   "amount": 29
+  },
+  {
+   "date": "2019-03-31",
+   "category": "Food",
+   "note": "Tempura lunch",
+   "amount": 24.5
+  },
+  {
+   "date": "2019-04-01",
+   "category": "Transport",
+   "note": "Bullet train to Kyoto",
+   "amount": 124
+  },
+  {
+   "date": "2019-04-01",
+   "category": "Hotel",
+   "note": "Ryokan in Kyoto, 3 nights",
+   "amount": 612
+  },
+  {
+   "date": "2019-04-01",
+   "category": "Food",
+   "note": "Kaiseki dinner",
+   "amount": 96
+  },
+  {
+   "date": "2019-04-02",
+   "category": "Tickets",
+   "note": "Golden Pavilion entry",
+   "amount": 3.6
+  },
+  {
+   "date": "2019-04-02",
+   "category": "Fun",
+   "note": "Tea ceremony",
+   "amount": 38
+  },
+  {
+   "date": "2019-04-02",
+   "category": "Food",
+   "note": "Matcha and sweets",
+   "amount": 12.3
+  },
+  {
+   "date": "2019-04-03",
+   "category": "Transport",
+   "note": "Day trip to Nara",
+   "amount": 13.2
+  },
+  {
+   "date": "2019-04-03",
+   "category": "Fun",
+   "note": "Deer crackers",
+   "amount": 2
+  },
+  {
+   "date": "2019-04-04",
+   "category": "Hotel",
+   "note": "Hotel in Osaka, 2 nights",
+   "amount": 236
+  },
+  {
+   "date": "2019-04-04",
+   "category": "Food",
+   "note": "Takoyaki and okonomiyaki",
+   "amount": 21.7
+  },
+  {
+   "date": "2019-04-05",
+   "category": "Food",
+   "note": "Conveyor belt sushi",
+   "amount": 18.9
+  },
+  {
+   "date": "2019-04-05",
+   "category": "Tickets",
+   "note": "Osaka Castle",
+   "amount": 5.4
+  },
+  {
+   "date": "2019-04-05",
+   "category": "Shopping",
+   "note": "Gifts to take home",
+   "amount": 88
+  },
+  {
+   "date": "2019-04-06",
+   "category": "Transport",
+   "note": "Train to Kansai Airport",
+   "amount": 11
+  }
+ ]
+}

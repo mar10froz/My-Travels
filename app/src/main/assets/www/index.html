@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Travels</title>
+<meta name="claude:search" content="A travel history app styled like airmail and postage stamps. It shows trips on a timeline from 2019, holds photos, videos and categorised spending for each trip, and plays a full-screen animated recap of a trip, like a year-in-review story. Comes with a sample trip to Japan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="app"></main>
+<div id="wrapped" class="wrapped" hidden role="dialog" aria-label="Trip Wrapped"></div>
+<div id="viewer" class="viewer" hidden role="dialog" aria-label="Photo viewer"></div>
+<dialog id="sheet" class="sheet"></dialog>
+<div id="toast" class="toast" role="status"></div>
+<input id="picker" type="file" accept="image/*,video/*" multiple hidden aria-label="Choose photos and videos">
+<input id="restorer" type="file" accept=".zip,application/zip" hidden aria-label="Choose a backup file">
+<script src="store.js"></script>
+<script src="util.js"></script>
+<script src="backup.js"></script>
+<script src="wrapped.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
