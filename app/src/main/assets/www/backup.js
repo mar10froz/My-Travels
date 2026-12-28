@@ -128,7 +128,7 @@ const Backup = (() => {
   const num = n => Number.isFinite(n) ? n : 0;
   const cleanTrip = t => isId(t?.id) && isDay(t.start) && isDay(t.end) && t.end >= t.start && {
     id: t.id, name: text(t.name, 60) || 'Trip', place: text(t.place, 60), start: t.start, end: t.end, notes: text(t.notes, 2000),
-    currency: /^[A-Z]{3}$/.test(t.currency) ? t.currency : DEFAULT_CURRENCY, ...(isId(t.coverId) && { coverId: t.coverId }), ...(t.sample === true && { sample: true }),
+    currency: /^[A-Z]{3}$/.test(t.currency) ? t.currency : DEFAULT_CURRENCY, ...(isId(t.coverId) && { coverId: t.coverId }), ...(t.sample === true && { sample: true }), ...(t.ongoing === true && { ongoing: true }),
     ratings: Object.fromEntries(Object.entries(t.ratings || {}).filter(([k, n]) => k.length <= 24 && [1, 2, 3, 4, 5].includes(n))),
   };
   const cleanExp = e => isId(e?.id) && isId(e.tripId) && isDay(e.date) && e.amount > 0 && Number.isFinite(e.amount) && {

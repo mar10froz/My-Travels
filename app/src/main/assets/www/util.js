@@ -14,6 +14,7 @@ const fmtDay = s => fmtDate(s, { weekday: 'long', month: 'long', day: 'numeric' 
 const fmtRange = (a, b) => a === b ? fmtDate(a, { month: 'short', day: 'numeric', year: 'numeric' })
   : `${fmtDate(a, a.slice(0, 4) === b.slice(0, 4) ? undefined : { month: 'short', day: 'numeric', year: 'numeric' })} to ${fmtDate(b, { month: 'short', day: 'numeric', year: 'numeric' })}`;
 
+const span = t => t.ongoing ? `since ${fmtDate(t.start, t.start.slice(0, 4) === today().slice(0, 4) ? undefined : { month: 'short', day: 'numeric', year: 'numeric' })}` : fmtRange(t.start, t.end);
 const CURRENCIES = ['PHP', 'USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'MXN', 'BRL', 'ARS', 'COP', 'CLP', 'PEN', 'CHF', 'SEK', 'NOK', 'DKK', 'PLN', 'CZK', 'TRY', 'INR', 'CNY', 'KRW', 'THB', 'VND', 'IDR', 'SGD', 'NZD', 'ZAR', 'MAD', 'AED'];
 const money = (n, cur, whole) => {
   const o = { style: 'currency', currency: cur };

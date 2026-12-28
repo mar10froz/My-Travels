@@ -23,9 +23,11 @@ async function renderHome() {
   const years = trips.map(t => +t.start.slice(0, 4)), from = Math.min(FIRST_YEAR, ...years), to = Math.max(new Date().getFullYear(), ...years);
   const days = trips.reduce((n, t) => n + daysBetween(t.start, t.end), 0);
   const list = Array.from({ length: to - from + 1 }, (_, i) => to - i);
+  /* During a trip the floating button would cover that trip's own buttons, so it moves up into the header. */
+  const during = trips.some(t => t.ongoing), newTrip = top => top === during ? `<button class="fab ${top ? 'up' : ''}" data-act="new-trip">${ICON.plus}New trip</button>` : '';
   app.className = 'home';
   app.innerHTML = `<header class="top"><h1>My Travels</h1><button class="round lookbtn" data-act="settings" aria-label="Settings">${ICON.gear}</button>
-      <p>${trips.length ? `${plural(trips.length, 'trip')}, ${plural(days, 'day')} away and ${plural(media.length, 'memory').replace('memorys', 'memories')} so far` : 'Add your first trip to start the timeline'}</p></header>
+      <p>${trips.length ? `${plural(trips.length, 'trip')}, ${plural(days, 'day')} away and ${plural(media.length, 'memory').replace('memorys', 'memories')} so far` : 'Add your first trip to start the timeline'}</p>${newTrip(true)}</header>
     <nav class="years" aria-label="Jump to year">${list.map(y => `<button data-act="year" data-y="${y}" class="${years.includes(y) ? 'has' : ''}">${y}</button>`).join('')}</nav>
     <div class="line">${list.map(y => {
       const mine = trips.filter(t => +t.start.slice(0, 4) === y);
@@ -34,16 +36,20 @@ async function renderHome() {
     }).join('')}</div>
     ${trips.length ? '' : '<p class="center"><button class="btn" data-act="sample">Load the sample trip</button></p>'}
     ${Store.persistent ? '' : '<p class="center note">Storage is blocked here, so changes will be lost when you close this page.</p>'}
-    <button class="fab" data-act="new-trip">${ICON.plus}New trip</button>`;
+    ${newTrip(false)}`;
 }
 function card(t, media, ex) {
   const c = coverOf(t, media);
-  return `<article class="trip"><button class="stampwrap" data-act="wrap" data-id="${esc(t.id)}" aria-label="Play ${esc(t.name)} Wrapped">
-      <span class="stamp">${c ? `<img src="${urlOf(c)}" alt="">` : `<span class="blank">${ICON.photo}</span>`}</span>${postmark(t)}<span class="playtag">${ICON.play}Play Wrapped</span></button>
-    <button class="info" data-act="open" data-id="${esc(t.id)}"><span class="name">${esc(t.name)}</span>${t.sample ? '<span class="tag">Sample</span>' : ''}
-      <span class="when">${esc([t.place, fmtRange(t.start, t.end)].filter(Boolean).join(', '))}</span>
-      ${rated(t)}<span class="stats">${counts(media, ex, t).join(', ')}</span><span class="go">Open trip${ICON.next}</span></button></article>`;
+  return `<article class="trip"><button class="stampwrap" data-act="${t.ongoing ? 'open' : 'wrap'}" data-id="${esc(t.id)}" aria-label="${t.ongoing ? `Open ${esc(t.name)}` : `Play ${esc(t.name)} Wrapped`}">
+      <span class="stamp">${c ? `<img src="${urlOf(c)}" alt="">` : `<span class="blank">${ICON.photo}</span>`}</span>${postmark(t)}${t.ongoing ? '' : `<span class="playtag">${ICON.play}Play Wrapped</span>`}</button>
+    <button class="info" data-act="open" data-id="${esc(t.id)}"><span class="name">${esc(t.name)}</span>${t.sample ? '<span class="tag">Sample</span>' : ''}${t.ongoing ? `<span class="tag now">Day ${daysBetween(t.start, t.end)}</span>` : ''}
+      <span class="when">${esc(where(t))}</span>
+      ${rated(t)}<span class="stats">${counts(media, ex, t).join(', ')}</span><span class="go">Open trip${ICON.next}</span></button>
+    ${t.ongoing ? quick(t) : ''}</article>`;
 }
+
+const where = t => { const s = [t.place, span(t)].filter(Boolean).join(', '); return s[0].toUpperCase() + s.slice(1); };
+const quick = t => `<div class="row quick"><button class="btn solid" data-act="new-exp" data-id="${esc(t.id)}">${ICON.plus}Expense</button><button class="btn solid" data-act="add-media" data-id="${esc(t.id)}">${ICON.plus}Photos</button></div>`;
 
 /* ---------- Trip ---------- */
 async function renderTrip(id) {
@@ -53,8 +59,9 @@ async function renderTrip(id) {
   app.className = 'tripview';
   app.innerHTML = `<header class="hero">${c ? `<img src="${urlOf(c, c.kind === 'photo')}" alt="">` : ''}
       <div class="bar"><button class="round" data-act="home" aria-label="Back to timeline">${ICON.back}</button><button class="round" data-act="edit-trip" data-id="${esc(id)}" aria-label="Edit trip">${ICON.edit}</button></div>
-      <div class="herotext"><h1>${esc(t.name)}</h1><p>${esc([t.place, fmtRange(t.start, t.end)].filter(Boolean).join(', '))}</p>${rated(t)}</div></header>
-    <div class="pad"><button class="btn wrapbtn" data-act="wrap" data-id="${esc(id)}">${ICON.play}Play Wrapped</button>
+      <div class="herotext"><h1>${esc(t.name)}</h1><p>${esc(where(t))}</p>${rated(t)}</div></header>
+    <div class="pad">${t.ongoing ? `<div class="going"><p><b>Day ${daysBetween(t.start, t.end)}.</b> Wrapped unlocks when you finish the trip.</p><button class="btn" data-act="ask-finish" data-id="${esc(id)}">Finish trip</button></div>`
+      : `<button class="btn wrapbtn" data-act="wrap" data-id="${esc(id)}">${ICON.play}Play Wrapped</button>`}
       ${t.notes ? `<p class="notes">${esc(t.notes)}</p>` : ''}</div>
     <div class="tabs" role="tablist">${[['media', 'Photos'], ['money', 'Spending'], ['stars', 'Ratings']].map(([k, l]) => `<button role="tab" aria-selected="${tab === k}" data-act="tab" data-t="${k}">${l}</button>`).join('')}</div>
     <div class="pad panel">${tab === 'media' ? gallery(t, media) : tab === 'money' ? spending(t, ex) : ratings(t, ex)}</div>
@@ -102,7 +109,8 @@ async function tripForm(id, year) {
   openSheet(`<form id="f-trip" data-id="${esc(id || '')}">${head(id ? 'Edit trip' : 'New trip')}
     <label>Trip name<input id="t-name" name="name" required maxlength="60" value="${esc(t.name)}" placeholder="Summer in Portugal"></label>
     <label>Where<input id="t-place" name="place" maxlength="60" value="${esc(t.place)}" placeholder="Portugal"></label>
-    <div class="row"><label>First day<input id="t-start" type="date" name="start" required value="${esc(t.start || y)}"></label><label>Last day<input id="t-end" type="date" name="end" required value="${esc(t.end || y)}"></label></div>
+    <label class="check"><input id="t-now" type="checkbox" name="ongoing" ${t.ongoing ? 'checked' : ''}><span>I'm on this trip now<small>No last day needed. You can finish the trip later.</small></span></label>
+    <div class="row"><label>First day<input id="t-start" type="date" name="start" required value="${esc(t.start || y)}"></label><label class="lastday" ${t.ongoing ? 'hidden' : ''}>Last day<input id="t-end" type="date" name="end" required value="${esc(t.end || y)}"></label></div>
     <label>Currency<select id="t-cur" name="currency">${[...new Set([cur, ...CURRENCIES])].map(c => `<option ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>
     <label>Notes<textarea id="t-notes" name="notes" rows="3" maxlength="2000">${esc(t.notes)}</textarea></label>
     <p class="err" role="alert"></p><button class="btn solid wide">${id ? 'Save changes' : 'Create trip'}</button>
@@ -184,18 +192,33 @@ function parseAmount(s) {
   return n > 0 && n < 1e12 ? n : null;
 }
 
-sheet.addEventListener('change', e => { if (e.target.name === 'category') { const n = $('.newcat', sheet); n.hidden = e.target.value !== ''; if (!n.hidden) $('input', n).focus(); } });
-sheet.addEventListener('input', e => { if (e.target.name === 'start') { const end = $('[name=end]', sheet); if (end.value < e.target.value) end.value = e.target.value; } });
+sheet.addEventListener('change', e => {
+  if (e.target.name === 'ongoing') {
+    const on = e.target.checked, start = $('[name=start]', sheet), end = $('[name=end]', sheet);
+    $('.lastday', sheet).hidden = on;
+    if (start.value > today()) start.value = today();
+    if (!on && end.value < start.value) end.value = start.value;
+  }
+  if (e.target.name === 'category') { const n = $('.newcat', sheet); n.hidden = e.target.value !== ''; if (!n.hidden) $('input', n).focus(); } });
+sheet.addEventListener('input', e => {
+  const err = $('.err', sheet); if (err) err.textContent = '';
+  if (e.target.name === 'start') { const end = $('[name=end]', sheet); if (end.value < e.target.value) end.value = e.target.value; } });
 sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
 sheet.addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f)), err = m => { $('.err', f).textContent = m; };
   if (f.id === 'f-trip') {
     if (!d.name.trim()) return err('Give the trip a name.');
+    if (d.ongoing && d.start > today()) return err('A trip you are on now cannot start in the future.');
+    if (d.ongoing) d.end = today();
     if (d.end < d.start) return err('The last day is before the first day.');
     const old = f.dataset.id ? await Store.get('trips', f.dataset.id) : { id: uid() };
-    const t = { ...old, name: d.name.trim(), place: d.place.trim(), start: d.start, end: d.end, currency: d.currency, notes: d.notes.trim() };
+    const t = { ...old, name: d.name.trim(), place: d.place.trim(), start: d.start, end: d.end, currency: d.currency, notes: d.notes.trim(), ongoing: !!d.ongoing };
     await attempt(async () => { await Store.put('trips', t); closeSheet(); if (f.dataset.id) await route(); else { tab = 'media'; location.hash = 'trip-' + t.id; } }, 'The trip could not be saved.');
+  } else if (f.id === 'f-finish') {
+    const t = await Store.get('trips', f.dataset.id);
+    if (d.end < t.start) return err('The last day is before the first day.');
+    await attempt(async () => { await Store.put('trips', { ...t, end: d.end, ongoing: false }); closeSheet(); await route(true); toast('Trip finished. Play Wrapped to look back on it.'); }, 'The trip could not be finished.');
   } else if (f.id === 'f-exp') {
     const amount = parseAmount(d.amount), category = (d.category || d.newcat || '').trim();
     if (!amount) return err('Enter an amount above zero.');
@@ -272,6 +295,10 @@ const ACT = {
   'add-media': d => { pickTrip = d.id; picker.click(); },
   'new-exp': d => expForm(d.id), 'edit-exp': d => expForm(null, d.id),
   'del-exp': async d => { await attempt(() => Store.del('expenses', d.id), 'The expense could not be deleted.'); closeSheet(); await route(true); toast('Expense deleted'); },
+  'ask-finish': async d => {
+    const t = await Store.get('trips', d.id);
+    openSheet(`<form id="f-finish" data-id="${esc(t.id)}">${head('Finish this trip?')}<label>Last day<input id="fin-end" type="date" name="end" required min="${esc(t.start)}" value="${esc(t.end)}"></label><p class="err" role="alert"></p><p class="sub gap">You can still add photos and expenses afterwards.</p><button class="btn solid wide">Finish trip</button></form>`);
+  },
   'ask-del-trip': async d => { const { trip, media, ex } = await load(d.id); confirmSheet(`Delete ${trip.name}?`, `This removes ${media.length} photos and videos and ${plural(ex.length, 'expense')} from the app. It cannot be undone. Originals in your phone's gallery stay where they are.`, 'del-trip', d.id, 'Delete trip'); },
   'del-trip': async d => { const { media } = await load(d.id); await attempt(async () => { await Store.delTrip(d.id); media.forEach(m => dropUrls(m.id)); closeSheet(); if (location.hash) location.hash = ''; else await route(); toast('Trip deleted'); }, 'The trip could not be deleted.'); },
   'close-sheet': closeSheet, 'close-view': closeViewer, vprev: () => vMove(-1), vnext: () => vMove(1),
@@ -304,6 +331,14 @@ async function loadSample() {
   await Store.put('trips', { ...s.trip, sample: true, coverId: `sample-m${s.cover}` });
   await Store.put('meta', { id: 'seeded', at: Date.now() });
 }
+
+/* A trip in progress gains a day at midnight, so refresh when the app comes back on a new day. */
+let shownOn = today();
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || shownOn === today()) return;
+  shownOn = today();
+  if (!sheet.open && viewer.hidden && $('#wrapped').hidden) route(true);
+});
 
 let homeY = 0;
 async function route(keep) {

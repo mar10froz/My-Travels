@@ -21,6 +21,10 @@ const Store = (() => {
     } catch { finish(null); }
   });
 
+  /* A trip in progress has no last day yet, so it always reads as ending today. */
+  const live = t => t && t.ongoing ? { ...t, end: today() > t.start ? today() : t.start } : t;
+  const read = (n, p) => n === 'trips' ? p.then(r => Array.isArray(r) ? r.map(live) : live(r)) : p;
+
   const run = (names, mode, fn) => new Promise((resolve, reject) => {
     const t = db.transaction(names, mode);
     const req = fn(t);
@@ -31,8 +35,8 @@ const Store = (() => {
   return {
     async init() { db = await open(); return !!db; },
     get persistent() { return !!db; },
-    all(n) { return db ? run([n], 'readonly', t => t.objectStore(n).getAll()) : Promise.resolve([...mem[n].values()]); },
-    get(n, id) { return db ? run([n], 'readonly', t => t.objectStore(n).get(id)) : Promise.resolve(mem[n].get(id)); },
+    all(n) { return read(n, db ? run([n], 'readonly', t => t.objectStore(n).getAll()) : Promise.resolve([...mem[n].values()])); },
+    get(n, id) { return read(n, db ? run([n], 'readonly', t => t.objectStore(n).get(id)) : Promise.resolve(mem[n].get(id))); },
     forTrip(n, id) {
       return db ? run([n], 'readonly', t => t.objectStore(n).index('tripId').getAll(id))
         : Promise.resolve([...mem[n].values()].filter(x => x.tripId === id));
