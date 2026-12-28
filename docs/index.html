@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Travels for Android</title>
+<meta name="description" content="Download the My Travels app: a timeline of your trips with photos, spending, ratings and an animated recap.">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Sriracha;font-weight:400 700;src:url(title.woff2)}
+@font-face{font-family:Alegreya;font-weight:400;src:url(text.woff2)}
+@font-face{font-family:Alegreya;font-weight:700;src:url(text-bold.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#f5ead4,#241a12);--ink:light-dark(#35271b,#f5e9d2);--soft:light-dark(#6b573f,#c9b495);--line:light-dark(#d8c5a1,#4f3d2d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Alegreya,system-ui,sans-serif}
+header{background:#94683c;color:#fff;padding:44px 20px 40px;border-bottom:2px dashed #f5ead4;box-shadow:0 10px 0 #94683c}
+.in{max-width:720px;margin:auto}
+h1,h2{font-family:Sriracha,cursive;line-height:1.2;margin:0}
+h1{font-size:50px}h2{font-size:29px;margin-top:44px}
+header p{margin:6px 0 24px;font-size:20px}
+.get{display:inline-block;background:#a63f2b;color:#fff;font-weight:700;font-size:21px;text-decoration:none;padding:15px 30px;border-radius:32px}
+.get:focus-visible{outline:3px solid #fff;outline-offset:3px}
+header small{display:block;margin-top:12px;font-size:16px}
+main{padding:44px 20px 60px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shots img{width:100%;height:auto;display:block;background:#fffdf7;border:6px solid #fffdf7;box-shadow:0 3px 9px #35271b59}
+.shots img:nth-child(odd){transform:rotate(-1.4deg)}.shots img:nth-child(even){transform:rotate(1.2deg)}
+ol,ul{padding-left:24px;margin:10px 0}li{margin:7px 0}
+.note{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;color:var(--soft);font-size:16px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>My Travels</h1>
+  <p>Your trips, photos and spending on one timeline.</p>
+  <a class="get" href="my-travels.apk?v=0.4" download="my-travels-0.4.apk">Download for Android</a>
+  <small>Version <span id="version">0.4</span>, about 5 MB. Needs Android 8 or newer.</small>
+</div></header>
+<main class="in">
+  <div class="shots"><img src="timeline.jpg" width="720" height="1480" alt="Timeline showing a trip to Japan"><img src="wrapped.jpg" width="720" height="1480" alt="Wrapped recap reading 10 days in Japan"><img src="spending.jpg" width="720" height="1480" alt="Trip spending by category"></div>
+  <h2>Install or update</h2>
+  <ol>
+    <li>Tap the download button, then open the downloaded file.</li>
+    <li>If Android asks, allow installs from your browser.</li>
+    <li>Tap Install or Update.</li>
+  </ol>
+  <p><b>Updating? Don't uninstall the old version first.</b> Uninstalling erases your trips. Installing over it is meant to keep them.</p>
+  <h2>What's new in 0.4</h2>
+  <ul>
+    <li>Back up everything to one file, and restore from it, in Settings.</li>
+    <li>Rate each part of a trip from 1 to 5 stars and get an overall score.</li>
+    <li>A travel journal theme, with the airmail theme still there in Settings.</li>
+    <li>Newest trips first, and Philippine peso as the default currency.</li>
+  </ul>
+  <p class="note">Trips you add stay on your phone and are never uploaded. Sample trip photos are from Wikimedia Commons: <a href="https://github.com/mar10froz/My-Travels/blob/main/app/src/main/assets/www/sample/CREDITS.md" style="color:inherit">credits</a>.</p>
+</main>
+</body>
+</html>
